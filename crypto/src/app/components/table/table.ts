@@ -1,14 +1,5 @@
-import {
-  Component,
-  inject,
-  OnInit,
-  signal,
-  WritableSignal,
-} from '@angular/core';
-import { Instrument } from '../../../interfaces/instrument.interface';
-import { OrderData } from '../../../interfaces/orderData.interface';
+import { Component, inject } from '@angular/core';
 import { InstrumentsService } from '../../../services/instruments.service';
-import { OrderDataService } from '../../../services/order-data.service';
 import { TableMainInfo } from '../table-main-info/table-main-info';
 
 @Component({
@@ -17,18 +8,8 @@ import { TableMainInfo } from '../table-main-info/table-main-info';
   templateUrl: './table.html',
   styleUrl: './table.scss',
 })
-export class Table implements OnInit {
+export class Table {
   private instrumentsService: InstrumentsService = inject(InstrumentsService);
 
-  public instruments: WritableSignal<Instrument[]> = signal([]);
-
-  ngOnInit(): void {
-    this.getInstruments();
-  }
-
-  private getInstruments(): void {
-    this.instrumentsService
-      .getInstruments()
-      .subscribe((data) => this.instruments.set(data));
-  }
+  instruments = this.instrumentsService.getInstrumentsSignal();
 }

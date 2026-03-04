@@ -1,8 +1,8 @@
 import {
   Component,
+  computed,
   inject,
   input,
-  OnInit,
   signal,
   WritableSignal,
 } from '@angular/core';
@@ -24,26 +24,33 @@ export interface GroupedOrderData {
   templateUrl: './table-main-info.html',
   styleUrl: './table-main-info.scss',
 })
-export class TableMainInfo implements OnInit {
+export class TableMainInfo {
   symbol = input.required<string>();
-  public orderData: WritableSignal<OrderData[]> = signal([]);
-
   private orderDataService: OrderDataService = inject(OrderDataService);
 
-  ngOnInit(): void {
-    this.getOrderData();
+  orderData = this.orderDataService.getOrderDataSignal();
+
+  filteredOrders = computed(() =>
+    this.orderData().filter((order) => order.symbol === this.symbol()),
+  );
+
+  public getSumOfSizesBySymbol(): number {
+    return this.filteredOrders().reduce((sum, order) => sum + order.size, 0);
   }
 
-  private getOrderData(): void {
-    this.orderDataService
-      .getOrderData()
-      .subscribe((item) => this.orderData.set(item.data));
-  }
-
-  public getSumOfSizesBySymbol() {
-    const orders = this.orderData().filter(
-      (order) => order.symbol === this.symbol(),
+  public getAverageOpenPrice(): number {
+    const orders = this.filteredOrders();
+    if (orders.length === 0) return 0;
+    return (
+      orders.reduce((sum, order) => sum + order.openPrice, 0) / orders.length
     );
-    return orders.reduce((sum, order) => sum + order.size, 0);
+  }
+
+  public getTotalSwap(): number {
+    return this.filteredOrders().reduce((sum, order) => sum + order.swap, 0);
+  }
+
+  public getTotalProfit(): number {
+    return this.filteredOrders().reduce((sum, order) => sum, 0);
   }
 }
