@@ -11,7 +11,7 @@ export class OrderDataService {
 
   constructor(private http: HttpClient) {}
 
-  getOrderData(): Observable<OrderData[]> {
-    return this.http.get<OrderData[]>(this.apiUrl);
+  getOrderData(): Observable<{ data: OrderData[] }> {
+    return this.http.get<{ data: OrderData[] }>(this.apiUrl);
   }
 }
