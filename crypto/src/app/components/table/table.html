@@ -1,17 +1,19 @@
 <table>
-  <tr>
-    <th></th>
-    <th>Symbol</th>
-    <th>Order ID</th>
-    <th>Side</th>
-    <th>Size</th>
-    <th>Open Time</th>
-    <th>Open Price</th>
-    <th>Swap</th>
-    <th>Profit</th>
-    <th></th>
-  </tr>
-  @for (instrument of instruments(); track instrument.symbol) {
-    <app-table-main-info [symbol]="instrument.symbol"> </app-table-main-info>
-  }
+  <thead>
+    <tr>
+      <th>Symbol</th>
+      <th>Order ID</th>
+      <th>Side</th>
+      <th>Size</th>
+      <th>Open Time</th>
+      <th>Open Price</th>
+      <th>Swap</th>
+      <th>Profit</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (instrument of instruments(); track instrument.symbol) {
+      <tr app-table-main-info [symbol]="instrument.symbol"></tr>
+    }
+  </tbody>
 </table>

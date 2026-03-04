@@ -1,12 +1,4 @@
-import {
-  Component,
-  computed,
-  inject,
-  input,
-  signal,
-  WritableSignal,
-} from '@angular/core';
-import { OrderData } from '../../../interfaces/orderData.interface';
+import { Component, computed, inject, input } from '@angular/core';
 import { OrderDataService } from '../../../services/order-data.service';
 
 export interface GroupedOrderData {
@@ -19,7 +11,7 @@ export interface GroupedOrderData {
 }
 
 @Component({
-  selector: 'app-table-main-info',
+  selector: '[app-table-main-info]',
   imports: [],
   templateUrl: './table-main-info.html',
   styleUrl: './table-main-info.scss',
@@ -38,6 +30,10 @@ export class TableMainInfo {
     return this.filteredOrders().reduce((sum, order) => sum + order.size, 0);
   }
 
+  public getSumOfSymbols(): number {
+    return this.filteredOrders().length;
+  }
+
   public getAverageOpenPrice(): number {
     const orders = this.filteredOrders();
     if (orders.length === 0) return 0;
@@ -51,6 +47,6 @@ export class TableMainInfo {
   }
 
   public getTotalProfit(): number {
-    return this.filteredOrders().reduce((sum, order) => sum, 0);
+    return 0;
   }
 }
