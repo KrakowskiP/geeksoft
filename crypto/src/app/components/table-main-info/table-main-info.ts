@@ -26,12 +26,12 @@ export class TableMainInfo {
     this.orderData().filter((order) => order.symbol === this.symbol()),
   );
 
-  public getSumOfSizesBySymbol(): number {
-    return this.filteredOrders().reduce((sum, order) => sum + order.size, 0);
+  public getSymbolsLength(): number {
+    return this.filteredOrders().length;
   }
 
-  public getSumOfSymbols(): number {
-    return this.filteredOrders().length;
+  public getSumOfSizesBySymbol(): number {
+    return this.filteredOrders().reduce((sum, order) => sum + order.size, 0);
   }
 
   public getAverageOpenPrice(): number {
