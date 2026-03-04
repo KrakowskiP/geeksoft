@@ -11,5 +11,7 @@
     <th>Profit</th>
     <th></th>
   </tr>
-  <tr></tr>
+  @for (instrument of instruments(); track instrument.symbol) {
+    <app-table-main-info [symbol]="instrument.symbol"> </app-table-main-info>
+  }
 </table>

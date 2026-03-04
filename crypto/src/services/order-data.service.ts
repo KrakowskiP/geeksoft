@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { OrderData } from '../interfaces/orderData.interface';
 
 @Injectable({
   providedIn: 'root',
@@ -10,7 +11,7 @@ export class OrderDataService {
 
   constructor(private http: HttpClient) {}
 
-  getOrderData(): Observable<any> {
-    return this.http.get<any>(this.apiUrl);
+  getOrderData(): Observable<OrderData[]> {
+    return this.http.get<OrderData[]>(this.apiUrl);
   }
 }
