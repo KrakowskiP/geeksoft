@@ -10,11 +10,47 @@
       <th>Open Price</th>
       <th>Swap</th>
       <th>Profit</th>
+      <th></th>
     </tr>
   </thead>
   <tbody>
     @for (instrument of instruments(); track instrument.symbol) {
-      <tr app-table-main-info [symbol]="instrument.symbol"></tr>
+      <tr>
+        <td><button (click)="toggle(instrument.symbol)">+</button></td>
+        <td>
+          {{ instrument.symbol }} {{ getSymbolsLength(instrument.symbol) }}
+        </td>
+        <td></td>
+        <td></td>
+        <td>{{ getSumOfSizesBySymbol(instrument.symbol) }}</td>
+        <td></td>
+        <td>{{ getAverageOpenPrice(instrument.symbol) }}</td>
+        <td>{{ getTotalSwap(instrument.symbol) }}</td>
+        <td>{{ 0 }}</td>
+        <td>
+          <button (click)="removeInstrument(instrument.symbol)">
+            USUŃ instument
+          </button>
+        </td>
+      </tr>
+      @if (isExpanded(instrument.symbol)) {
+        @for (order of filteredOrders(instrument.symbol); track order.id) {
+          <tr>
+            <td></td>
+            <td></td>
+            <td>{{ order.id }}</td>
+            <td>{{ order.side }}</td>
+            <td>{{ order.size }}</td>
+            <td>{{ order.openTime | date: "dd.MM.yyyy HH:mm:ss" }}</td>
+            <td>{{ order.openPrice }}</td>
+            <td>{{ order.swap }}</td>
+            <td>{{ 0 }}</td>
+            <td>
+              <button (click)="removeOrderData(order.id)">USUŃ order</button>
+            </td>
+          </tr>
+        }
+      }
     }
   </tbody>
 </table>
