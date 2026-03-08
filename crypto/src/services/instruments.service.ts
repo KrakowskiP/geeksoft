@@ -1,6 +1,5 @@
-import { Injectable, signal, WritableSignal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import { Instrument } from '../interfaces/instrument.interface';
 
 @Injectable({
@@ -15,16 +14,12 @@ export class InstrumentsService {
   }
 
   private loadInstruments(): void {
-    this.http.get<Instrument[]>(this.apiUrl).subscribe((data) => {
-      this.instrumentsSignal.set(data);
+    this.http.get<Instrument[]>(this.apiUrl).subscribe((response) => {
+      this.instrumentsSignal.set(response);
     });
   }
 
-  getInstruments(): Observable<Instrument[]> {
-    return this.http.get<Instrument[]>(this.apiUrl);
-  }
-
-  getInstrumentsSignal(): WritableSignal<Instrument[]> {
+  getInstruments(): WritableSignal<Instrument[]> {
     return this.instrumentsSignal;
   }
 }

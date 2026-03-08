@@ -20,11 +20,7 @@ export class OrderDataService {
     });
   }
 
-  getOrderData(): Observable<{ data: OrderData[] }> {
-    return this.http.get<{ data: OrderData[] }>(this.apiUrl);
-  }
-
-  getOrderDataSignal(): WritableSignal<OrderData[]> {
+  getOrderData(): WritableSignal<OrderData[]> {
     return this.orderDataSignal;
   }
 }
