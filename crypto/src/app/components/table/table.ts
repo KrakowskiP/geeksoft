@@ -1,11 +1,14 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit, effect, ChangeDetectorRef } from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
-import { filter } from 'rxjs/internal/operators/filter';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { filter } from 'rxjs/internal/operators/filter';
+import { Instrument } from '../../../interfaces/instrument.interface';
 import { OrderData } from '../../../interfaces/orderData.interface';
+import { ContractTypesService } from '../../../services/contract-types.service';
 import { InstrumentsService } from '../../../services/instruments.service';
 import { OrderDataService } from '../../../services/order-data.service';
+import { WebsocketService } from '../../../services/websocket.service';
 import { ConfirmationDialog } from '../confimation-dialog/confirmation-dialog.component';
 
 @Component({
@@ -15,14 +18,29 @@ import { ConfirmationDialog } from '../confimation-dialog/confirmation-dialog.co
   templateUrl: './table.html',
   styleUrl: './table.scss',
 })
-export class Table {
+export class Table implements OnInit {
   private instrumentsService: InstrumentsService = inject(InstrumentsService);
   private orderDataService: OrderDataService = inject(OrderDataService);
   private dialog: MatDialog = inject(MatDialog);
-  private snackBar = inject(MatSnackBar);
+  private snackBar: MatSnackBar = inject(MatSnackBar);
+  private websocketService: WebsocketService = inject(WebsocketService);
+  private contractTypesService: ContractTypesService =
+    inject(ContractTypesService);
+  private cd = inject(ChangeDetectorRef);
 
-  instruments = this.instrumentsService.getInstrumentsSignal();
-  orderData = this.orderDataService.getOrderDataSignal();
+  instruments = this.instrumentsService.getInstruments();
+  orderData = this.orderDataService.getOrderData();
+  contractSize = this.contractTypesService.getContractTypes();
+
+  ngOnInit(): void {
+    this.websocketService.connect(
+      'wss://webquotes.geeksoft.pl/websocket/quotes',
+    );
+
+    this.websocketService.quotes$.subscribe(() => {
+      this.cd.detectChanges();
+    });
+  }
 
   expandedSymbols = new Set<string>();
 
@@ -128,5 +146,22 @@ export class Table {
           duration: 3000,
         });
       });
+  }
+
+  public getProfit(
+    symbol: string,
+    orderData: OrderData,
+    instrument: Instrument,
+  ): number {
+    // (priceBid - openPrice) * size * contractSize * sideMultiplier
+
+    let priceBid = this.websocketService.getQuote(symbol)?.b || 0;
+    let openPrice = orderData.openPrice;
+    let size = orderData.size;
+    let contractSize = this.contractSize().find(
+      (contract) => contract.contractType === instrument.contractType,
+    )?.contractSize;
+    let sideMultiplier = orderData.side === 'BUY' ? 1 : -1;
+    return (priceBid - openPrice) * size * (contractSize || 0) * sideMultiplier;
   }
 }

@@ -44,7 +44,7 @@
             <td>{{ order.openTime | date: "dd.MM.yyyy HH:mm:ss" }}</td>
             <td>{{ order.openPrice }}</td>
             <td>{{ order.swap }}</td>
-            <td>{{ 0 }}</td>
+            <td>{{ getProfit(instrument.symbol, order, instrument) }}</td>
             <td>
               <button (click)="removeOrderData(order.id)">USUŃ order</button>
             </td>
