@@ -21,8 +21,9 @@
             {{ isExpanded(instrument.symbol) ? "expand_less" : "expand_more" }}
           </mat-icon>
         </td>
-        <td>
-          {{ instrument.symbol }} {{ getSymbolsLength(instrument.symbol) }}
+        <td class="symbol-cell">
+          {{ instrument.symbol }}
+          <span class="count">{{ getSymbolsLength(instrument.symbol) }} </span>
         </td>
         <td></td>
         <td></td>
@@ -61,9 +62,18 @@
             <td>{{ order.openTime | date: "dd.MM.yyyy HH:mm:ss" }}</td>
             <td>{{ order.openPrice | number: "1.2-3" }}</td>
             <td>{{ order.swap | number: "1.0-4" }}</td>
-            <td>{{ getProfit(order, instrument) | number: "1.0-4" }}</td>
+            <td
+              [ngClass]="{
+                green: getProfit(order, instrument) > 0,
+                red: getProfit(order, instrument) < 0,
+              }"
+            >
+              {{ getProfit(order, instrument) | number: "1.0-4" }}
+            </td>
             <td>
-              <mat-icon (click)="openRemoveOrderDataDialog(order.id, instrument.symbol)">
+              <mat-icon
+                (click)="openRemoveOrderDataDialog(order.id, instrument.symbol)"
+              >
                 remove
               </mat-icon>
             </td>

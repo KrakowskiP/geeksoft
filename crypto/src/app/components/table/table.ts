@@ -11,11 +11,13 @@ import { OrderDataService } from '../../../services/order-data.service';
 import { WebsocketService } from '../../../services/websocket.service';
 import { ConfirmationDialog } from '../confimation-dialog/confirmation-dialog.component';
 import { MatIconModule } from '@angular/material/icon';
+import { MatBadgeModule } from '@angular/material/badge';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-table',
   standalone: true,
-  imports: [CommonModule, MatDialogModule, MatIconModule],
+  imports: [CommonModule, MatDialogModule, MatIconModule, MatBadgeModule],
   templateUrl: './table.html',
   styleUrl: './table.scss',
 })
@@ -76,11 +78,9 @@ export class Table implements OnInit {
   }
 
   public toggle(symbol: string): void {
-    if (this.expandedSymbols.has(symbol)) {
-      this.expandedSymbols.delete(symbol);
-    } else {
-      this.expandedSymbols.add(symbol);
-    }
+    this.expandedSymbols.has(symbol)
+      ? this.expandedSymbols.delete(symbol)
+      : this.expandedSymbols.add(symbol);
   }
 
   public isExpanded(symbol: string): boolean {
@@ -148,7 +148,6 @@ export class Table implements OnInit {
         if (orderData.find((order) => order.symbol === symbol)) {
           this._removeInstrument(symbol);
         }
-
         this.snackBar.open(`Zamknięto zlecenie nr ${id}`, '', {
           duration: 3000,
         });
