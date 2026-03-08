@@ -1,3 +1,30 @@
-table, th, td {
-   border: 1px solid #ddd;
+:root {
+  --bg-color:rgb(233, 237, 241);
+  --text-color:rgb(14, 15, 26);
+  --table-row-bg: rgb(220, 225, 229);
+  --table-row-hover: rgb(201, 209, 216);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: rgb(42, 56, 71);
+    --text-color: rgb(198, 210, 219);
+    --table-row-bg: rgba(14, 15, 26, .25);
+    --table-row-hover:rgba(53, 71, 89, .5);
+  }
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  display: flex;
+  justify-content: center;
+}
+
+table tr {
+  background-color: var(--table-row-bg);
+}
+
+table tr:hover {
+  background-color: var(--table-row-hover);
 }

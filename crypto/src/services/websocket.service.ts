@@ -14,6 +14,7 @@ export class WebsocketService {
 
   public readonly quotes$: Observable<Record<string, Quote>> =
     this._quotes$.asObservable();
+
   public getQuote(symbol: string): Quote {
     return this._quotes$.getValue()[symbol];
   }
@@ -28,10 +29,6 @@ export class WebsocketService {
     this.socket$.subscribe({
       next: (message: WebsocketResponse) => this.handleMessage(message),
       error: (err) => console.error('WebSocket error', err),
-      complete: () => {
-        console.warn('WebSocket closed by server');
-        this.socket$ = null;
-      },
     });
   }
 

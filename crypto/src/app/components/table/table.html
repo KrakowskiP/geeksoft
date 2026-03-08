@@ -16,19 +16,39 @@
   <tbody>
     @for (instrument of instruments(); track instrument.symbol) {
       <tr>
-        <td><button (click)="toggle(instrument.symbol)">+</button></td>
+        <td>
+          <mat-icon
+            (click)="toggle(instrument.symbol)"
+            aria-hidden="false"
+            aria-label="Example home icon"
+            fontIcon="home"
+          ></mat-icon>
+        </td>
         <td>
           {{ instrument.symbol }} {{ getSymbolsLength(instrument.symbol) }}
         </td>
         <td></td>
         <td></td>
-        <td>{{ getSumOfSizesBySymbol(instrument.symbol) }}</td>
-        <td></td>
-        <td>{{ getAverageOpenPrice(instrument.symbol) }}</td>
-        <td>{{ getTotalSwap(instrument.symbol) }}</td>
-        <td>{{ 0 }}</td>
         <td>
-          <button (click)="removeInstrument(instrument.symbol)">
+          {{ getSumOfSizesBySymbol(instrument.symbol) | number: "1.0-2" }}
+        </td>
+        <td></td>
+        <td>
+          {{ getAverageOpenPrice(instrument.symbol) | number: "1.2-3" }}
+        </td>
+        <td>{{ getTotalSwap(instrument.symbol) | number: "1.0-4" }}</td>
+        <td
+          [ngClass]="{
+            green: getInstrumentProfit(instrument.symbol, instrument) > 0,
+            red: getInstrumentProfit(instrument.symbol, instrument) < 0,
+          }"
+        >
+          {{
+            getInstrumentProfit(instrument.symbol, instrument) | number: "1.0-4"
+          }}
+        </td>
+        <td>
+          <button (click)="openRemoveInstrumentDialog(instrument.symbol)">
             USUŃ instument
           </button>
         </td>
@@ -40,13 +60,15 @@
             <td></td>
             <td>{{ order.id }}</td>
             <td>{{ order.side }}</td>
-            <td>{{ order.size }}</td>
+            <td>{{ order.size | number: "1.0-2" }}</td>
             <td>{{ order.openTime | date: "dd.MM.yyyy HH:mm:ss" }}</td>
-            <td>{{ order.openPrice }}</td>
-            <td>{{ order.swap }}</td>
-            <td>{{ getProfit(instrument.symbol, order, instrument) }}</td>
+            <td>{{ order.openPrice | number: "1.2-3" }}</td>
+            <td>{{ order.swap | number: "1.0-4" }}</td>
+            <td>{{ getProfit(order, instrument) | number: "1.0-4" }}</td>
             <td>
-              <button (click)="removeOrderData(order.id)">USUŃ order</button>
+              <button (click)="removeOrderData(order.id, instrument.symbol)">
+                USUŃ order
+              </button>
             </td>
           </tr>
         }

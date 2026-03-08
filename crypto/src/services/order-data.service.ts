@@ -1,6 +1,5 @@
-import { Injectable, signal, WritableSignal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Injectable, signal, WritableSignal } from '@angular/core';
 import { OrderData } from '../interfaces/orderData.interface';
 
 @Injectable({
