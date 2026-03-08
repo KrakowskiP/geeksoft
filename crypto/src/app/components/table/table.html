@@ -17,12 +17,9 @@
     @for (instrument of instruments(); track instrument.symbol) {
       <tr>
         <td>
-          <mat-icon
-            (click)="toggle(instrument.symbol)"
-            aria-hidden="false"
-            aria-label="Example home icon"
-            fontIcon="home"
-          ></mat-icon>
+          <mat-icon (click)="toggle(instrument.symbol)">
+            {{ isExpanded(instrument.symbol) ? "expand_less" : "expand_more" }}
+          </mat-icon>
         </td>
         <td>
           {{ instrument.symbol }} {{ getSymbolsLength(instrument.symbol) }}
@@ -48,9 +45,9 @@
           }}
         </td>
         <td>
-          <button (click)="openRemoveInstrumentDialog(instrument.symbol)">
-            USUŃ instument
-          </button>
+          <mat-icon (click)="openRemoveInstrumentDialog(instrument.symbol)">
+            close
+          </mat-icon>
         </td>
       </tr>
       @if (isExpanded(instrument.symbol)) {
@@ -66,9 +63,9 @@
             <td>{{ order.swap | number: "1.0-4" }}</td>
             <td>{{ getProfit(order, instrument) | number: "1.0-4" }}</td>
             <td>
-              <button (click)="removeOrderData(order.id, instrument.symbol)">
-                USUŃ order
-              </button>
+              <mat-icon (click)="openRemoveOrderDataDialog(order.id, instrument.symbol)">
+                remove
+              </mat-icon>
             </td>
           </tr>
         }

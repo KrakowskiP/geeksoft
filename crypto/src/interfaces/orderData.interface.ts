@@ -6,5 +6,4 @@ export interface OrderData {
   symbol: string;
   side: 'BUY' | 'SELL';
   size: number;
-  profit?: number;
 }

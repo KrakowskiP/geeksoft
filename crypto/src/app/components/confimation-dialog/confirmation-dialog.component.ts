@@ -1,4 +1,5 @@
 import { Component, Inject } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
 import {
   MAT_DIALOG_DATA,
   MatDialogRef,
@@ -8,8 +9,9 @@ import {
 @Component({
   selector: 'confirmation-dialog',
   standalone: true,
-  imports: [MatDialogModule],
+  imports: [MatDialogModule, MatButtonModule],
   templateUrl: 'confirmation-dialog.component.html',
+  styleUrl: 'confirmation-dialog.component.scss',
 })
 export class ConfirmationDialog {
   constructor(

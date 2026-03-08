@@ -33,6 +33,8 @@ export class Table implements OnInit {
   orderData = this.orderDataService.getOrderData();
   contractSize = this.contractTypesService.getContractTypes();
 
+  expandedSymbols = new Set<string>();
+
   ngOnInit(): void {
     this.websocketService.connect(
       'wss://webquotes.geeksoft.pl/websocket/quotes',
@@ -42,8 +44,6 @@ export class Table implements OnInit {
       this.cd.detectChanges();
     });
   }
-
-  expandedSymbols = new Set<string>();
 
   public filteredOrders(symbol: string): OrderData[] {
     return this.orderData().filter((order) => order.symbol === symbol);
@@ -128,7 +128,7 @@ export class Table implements OnInit {
     this.websocketService.unsubscribe([symbol]);
   }
 
-  public removeOrderData(id: number, symbol: string): void {
+  public openRemoveOrderDataDialog(id: number, symbol: string): void {
     const orderData = this.orderData();
 
     const dialogRef = this.dialog.open(ConfirmationDialog, {

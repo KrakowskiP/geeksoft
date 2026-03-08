@@ -3,7 +3,7 @@
   <p>{{ data.message }}</p>
 </mat-dialog-content>
 
-<mat-dialog-actions align="end">
+<mat-dialog-actions>
   <button mat-button (click)="cancel()">Anuluj</button>
-  <button mat-raised-button color="warn" (click)="confirm()">Potwierdź</button>
+  <button mat-button (click)="confirm()">Potwierdź</button>
 </mat-dialog-actions>
