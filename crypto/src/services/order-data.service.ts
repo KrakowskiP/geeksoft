@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, signal, WritableSignal } from '@angular/core';
+import { inject, Injectable, signal, WritableSignal } from '@angular/core';
 import { OrderData } from '../interfaces/orderData.interface';
 
 @Injectable({
@@ -9,7 +9,9 @@ export class OrderDataService {
   private apiUrl = 'https://geeksoft.pl/assets/2026-task/order-data.json';
   private orderDataSignal: WritableSignal<OrderData[]> = signal([]);
 
-  constructor(private http: HttpClient) {
+  private http: HttpClient = inject(HttpClient);
+
+  constructor() {
     this.loadOrderData();
   }
 

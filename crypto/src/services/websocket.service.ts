@@ -2,12 +2,12 @@ import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { webSocket, WebSocketSubject } from 'rxjs/webSocket';
 import { Quote } from '../interfaces/quotes.interface';
-import { WebsocketResponse } from '../interfaces/websocket.interface';
 
 @Injectable({
   providedIn: 'root',
 })
 export class WebsocketService {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private socket$: WebSocketSubject<any> | null = null;
 
   private _quotes$ = new BehaviorSubject<Record<string, Quote>>({});
@@ -27,7 +27,7 @@ export class WebsocketService {
     this.socket$ = webSocket({ url });
 
     this.socket$.subscribe({
-      next: (message: WebsocketResponse) => this.handleMessage(message),
+      next: (message) => this.handleMessage(message),
       error: (err) => console.error('WebSocket error', err),
     });
   }
@@ -37,7 +37,10 @@ export class WebsocketService {
       throw new Error('WebSocket not connected');
     }
 
-    const event = { p: '/subscribe/addlist', d: symbols };
+    const event = {
+      p: '/subscribe/addlist',
+      d: symbols,
+    };
     this.socket$.next(event);
   }
 
@@ -46,11 +49,14 @@ export class WebsocketService {
       throw new Error('WebSocket not connected');
     }
 
-    const event = { p: '/subscribe/removelist', d: symbols };
+    const event = {
+      p: '/subscribe/removelist',
+      d: symbols,
+    };
     this.socket$.next(event);
   }
 
-  private handleMessage(msg: WebsocketResponse): void {
+  private handleMessage(msg: { p: string; d: Quote[] }): void {
     if (msg.p === '/quotes/subscribed' && Array.isArray(msg.d)) {
       const current = this._quotes$.getValue();
       const updated: Record<string, Quote> = { ...current };

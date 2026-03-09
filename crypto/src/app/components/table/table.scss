@@ -1,33 +1,31 @@
-.green {
-  color: rgb(60, 193, 149);
-}
+table {
+  th {
+    text-align: left;
+  }
+  th:nth-child(3) {
+    width: 140px;
+  }
 
-.red {
-  color: rgb(249,76,76);
-}
+  th:nth-child(4) {
+    width: 70px;
+  }
 
-mat-icon{
-  color:aqua
-}
+  th:nth-child(5) {
+    width: 30px;
+  }
 
-mat-icon:hover {
-  cursor: pointer;
-  color: rgb(255, 255, 255);
-}
+  th:nth-child(6) {
+    width: 200px;
+  }
 
-.count {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: black;
-  font-size: 12px;
-}
+  th:nth-child(7) {
+    width: 200px;
+  }
 
-.symbol-cell {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  th:nth-child(8) {
+    width: 80px;
+  }
+  th:nth-child(8) {
+    width: 100px;
+  }
 }

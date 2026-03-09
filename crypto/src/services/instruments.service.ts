@@ -1,5 +1,5 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, signal, WritableSignal } from '@angular/core';
+import { inject, Injectable, signal, WritableSignal } from '@angular/core';
 import { Instrument } from '../interfaces/instrument.interface';
 import { WebsocketService } from './websocket.service';
 
@@ -10,10 +10,10 @@ export class InstrumentsService {
   private apiUrl = 'https://geeksoft.pl/assets/2026-task/instruments.json';
   private instrumentsSignal: WritableSignal<Instrument[]> = signal([]);
 
-  constructor(
-    private http: HttpClient,
-    private websocketService: WebsocketService,
-  ) {
+  private websocketService: WebsocketService = inject(WebsocketService);
+  private http: HttpClient = inject(HttpClient);
+
+  constructor() {
     this.loadInstruments();
   }
 

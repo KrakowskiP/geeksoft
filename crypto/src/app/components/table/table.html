@@ -15,69 +15,23 @@
   </thead>
   <tbody>
     @for (instrument of instruments(); track instrument.symbol) {
-      <tr>
-        <td>
-          <mat-icon>
-            {{ isExpanded(instrument.symbol) ? "expand_less" : "expand_more" }}
-          </mat-icon>
-        </td>
-        <td class="symbol-cell" (click)="toggle(instrument.symbol)">
-          {{ instrument.symbol }}
-          <span class="count">{{ getSymbolsLength(instrument.symbol) }} </span>
-        </td>
-        <td></td>
-        <td></td>
-        <td>
-          {{ getSumOfSizesBySymbol(instrument.symbol) | number: "1.0-2" }}
-        </td>
-        <td></td>
-        <td>
-          {{ getAverageOpenPrice(instrument.symbol) | number: "1.2-3" }}
-        </td>
-        <td>{{ getTotalSwap(instrument.symbol) | number: "1.0-4" }}</td>
-        <td
-          [ngClass]="{
-            green: getInstrumentProfit(instrument.symbol, instrument) > 0,
-            red: getInstrumentProfit(instrument.symbol, instrument) < 0,
-          }"
-        >
-          {{
-            getInstrumentProfit(instrument.symbol, instrument) | number: "1.0-4"
-          }}
-        </td>
-        <td>
-          <mat-icon (click)="openRemoveInstrumentDialog(instrument.symbol)">
-            close
-          </mat-icon>
-        </td>
-      </tr>
+      <tr
+        app-instrument-row
+        [instrument]="instrument"
+        [orders]="filteredOrders(instrument.symbol)"
+        [expanded]="isExpanded(instrument.symbol)"
+        (handleExpand)="handleExpand(instrument.symbol)"
+        (removeInstrument)="openRemoveInstrumentDialog($event)"
+      ></tr>
       @if (isExpanded(instrument.symbol)) {
         @for (order of filteredOrders(instrument.symbol); track order.id) {
-          <tr>
-            <td></td>
-            <td></td>
-            <td>{{ order.id }}</td>
-            <td>{{ order.side }}</td>
-            <td>{{ order.size | number: "1.0-2" }}</td>
-            <td>{{ order.openTime | date: "dd.MM.yyyy HH:mm:ss" }}</td>
-            <td>{{ order.openPrice | number: "1.2-3" }}</td>
-            <td>{{ order.swap | number: "1.0-4" }}</td>
-            <td
-              [ngClass]="{
-                green: getProfit(order, instrument) > 0,
-                red: getProfit(order, instrument) < 0,
-              }"
-            >
-              {{ getProfit(order, instrument) | number: "1.0-4" }}
-            </td>
-            <td>
-              <mat-icon
-                (click)="openRemoveOrderDataDialog(order.id, instrument.symbol)"
-              >
-                remove
-              </mat-icon>
-            </td>
-          </tr>
+          <tr
+            app-order-row
+            [order]="order"
+            [instrument]="instrument"
+            [profit]="getProfit(order, instrument)"
+            (remove)="openRemoveOrderDataDialog(order.id, instrument.symbol)"
+          ></tr>
         }
       }
     }

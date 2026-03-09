@@ -1,0 +1,30 @@
+<td>
+  <mat-icon>
+    {{ expanded() ? "expand_less" : "expand_more" }}
+  </mat-icon>
+</td>
+
+<td class="symbol-cell" (click)="handleExpand.emit()">
+  {{ instrument().symbol }}
+  <span class="count">{{ orders().length }}</span>
+</td>
+<td></td>
+<td></td>
+<td>{{ sumOfSizes() | number: "1.0-2" }}</td>
+<td></td>
+<td>{{ averageOpenPrice() | number: "1.1-2" }}</td>
+<td>{{ totalSwap() | number: "1.0-4" }}</td>
+<td
+  [ngClass]="{
+    green: instrumentProfit() > 0,
+    red: instrumentProfit() < 0,
+  }"
+>
+  {{ instrumentProfit() | number: "1.0-5" }}
+</td>
+
+<td>
+  <mat-icon (click)="removeInstrument.emit(instrument().symbol)">
+    close
+  </mat-icon>
+</td>

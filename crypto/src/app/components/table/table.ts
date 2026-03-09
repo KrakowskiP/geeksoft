@@ -5,19 +5,19 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { filter } from 'rxjs/internal/operators/filter';
 import { Instrument } from '../../../interfaces/instrument.interface';
 import { OrderData } from '../../../interfaces/orderData.interface';
+import { ProfitService } from '../../../services/calculation-service';
 import { ContractTypesService } from '../../../services/contract-types.service';
 import { InstrumentsService } from '../../../services/instruments.service';
 import { OrderDataService } from '../../../services/order-data.service';
 import { WebsocketService } from '../../../services/websocket.service';
 import { ConfirmationDialog } from '../confimation-dialog/confirmation-dialog.component';
-import { MatIconModule } from '@angular/material/icon';
-import { MatBadgeModule } from '@angular/material/badge';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { InstrumentRow } from './instrument-row/instrument-row';
+import { OrderRow } from './order-row/order-row';
 
 @Component({
   selector: 'app-table',
   standalone: true,
-  imports: [CommonModule, MatDialogModule, MatIconModule, MatBadgeModule],
+  imports: [InstrumentRow, CommonModule, MatDialogModule, OrderRow],
   templateUrl: './table.html',
   styleUrl: './table.scss',
 })
@@ -30,6 +30,7 @@ export class Table implements OnInit {
   private contractTypesService: ContractTypesService =
     inject(ContractTypesService);
   private cd: ChangeDetectorRef = inject(ChangeDetectorRef);
+  private profitService: ProfitService = inject(ProfitService);
 
   instruments = this.instrumentsService.getInstruments();
   orderData = this.orderDataService.getOrderData();
@@ -51,36 +52,12 @@ export class Table implements OnInit {
     return this.orderData().filter((order) => order.symbol === symbol);
   }
 
-  public getSymbolsLength(symbol: string): number {
-    return this.filteredOrders(symbol).length;
-  }
-
-  public getSumOfSizesBySymbol(symbol: string): number {
-    return this.filteredOrders(symbol).reduce(
-      (sum, order) => sum + order.size,
-      0,
-    );
-  }
-
-  public getAverageOpenPrice(symbol: string): number {
-    const orders = this.filteredOrders(symbol);
-    if (orders.length === 0) return 0;
-    return (
-      orders.reduce((sum, order) => sum + order.openPrice, 0) / orders.length
-    );
-  }
-
-  public getTotalSwap(symbol: string): number {
-    return this.filteredOrders(symbol).reduce(
-      (sum, order) => sum + order.swap,
-      0,
-    );
-  }
-
-  public toggle(symbol: string): void {
-    this.expandedSymbols.has(symbol)
-      ? this.expandedSymbols.delete(symbol)
-      : this.expandedSymbols.add(symbol);
+  public handleExpand(symbol: string): void {
+    if (this.expandedSymbols.has(symbol)) {
+      this.expandedSymbols.delete(symbol);
+    } else {
+      this.expandedSymbols.add(symbol);
+    }
   }
 
   public isExpanded(symbol: string): boolean {
@@ -155,27 +132,6 @@ export class Table implements OnInit {
   }
 
   public getProfit(order: OrderData, instrument: Instrument): number {
-    const quote = this.websocketService.getQuote(order.symbol);
-    if (!quote) return 0;
-
-    const priceBid = quote.b;
-    const openPrice = order.openPrice;
-    const size = order.size;
-
-    const contractSize =
-      this.contractSize().find(
-        (c) => c.contractType === instrument.contractType,
-      )?.contractSize || 0;
-
-    const sideMultiplier = order.side === 'BUY' ? 1 : -1;
-
-    return (priceBid - openPrice) * size * contractSize * sideMultiplier;
-  }
-
-  public getInstrumentProfit(symbol: string, instrument: Instrument): number {
-    return this.filteredOrders(symbol).reduce(
-      (sum, order) => sum + this.getProfit(order, instrument),
-      0,
-    );
+    return this.profitService.getProfit(order, instrument);
   }
 }

@@ -1,6 +1,5 @@
-import { Injectable, signal, WritableSignal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { inject, Injectable, signal, WritableSignal } from '@angular/core';
 import { ContractType } from '../interfaces/contractType.interface';
 
 @Injectable({
@@ -9,8 +8,9 @@ import { ContractType } from '../interfaces/contractType.interface';
 export class ContractTypesService {
   private apiUrl = 'https://geeksoft.pl/assets/2026-task/contract-types.json';
   private contractTypes: WritableSignal<ContractType[]> = signal([]);
+  private http = inject(HttpClient);
 
-  constructor(private http: HttpClient) {
+  constructor() {
     this.loadContractTypes();
   }
 
