@@ -1,5 +1,11 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  DestroyRef,
+  inject,
+  OnInit,
+} from '@angular/core';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { filter } from 'rxjs/internal/operators/filter';
@@ -13,6 +19,7 @@ import { WebsocketService } from '../../../services/websocket.service';
 import { ConfirmationDialog } from '../confimation-dialog/confirmation-dialog.component';
 import { InstrumentRow } from './instrument-row/instrument-row';
 import { OrderRow } from './order-row/order-row';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-table',
@@ -31,6 +38,7 @@ export class Table implements OnInit {
     inject(ContractTypesService);
   private cd: ChangeDetectorRef = inject(ChangeDetectorRef);
   private profitService: ProfitService = inject(ProfitService);
+  private destroyRef: DestroyRef = inject(DestroyRef);
 
   instruments = this.instrumentsService.getInstruments();
   orderData = this.orderDataService.getOrderData();
@@ -43,9 +51,11 @@ export class Table implements OnInit {
       'wss://webquotes.geeksoft.pl/websocket/quotes',
     );
 
-    this.websocketService.quotes$.subscribe(() => {
-      this.cd.detectChanges();
-    });
+    this.websocketService.quotes$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.cd.detectChanges();
+      });
   }
 
   public filteredOrders(symbol: string): OrderData[] {
