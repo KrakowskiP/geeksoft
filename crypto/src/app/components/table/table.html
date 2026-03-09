@@ -17,11 +17,11 @@
     @for (instrument of instruments(); track instrument.symbol) {
       <tr>
         <td>
-          <mat-icon (click)="toggle(instrument.symbol)">
+          <mat-icon>
             {{ isExpanded(instrument.symbol) ? "expand_less" : "expand_more" }}
           </mat-icon>
         </td>
-        <td class="symbol-cell">
+        <td class="symbol-cell" (click)="toggle(instrument.symbol)">
           {{ instrument.symbol }}
           <span class="count">{{ getSymbolsLength(instrument.symbol) }} </span>
         </td>
